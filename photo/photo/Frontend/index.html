@@ -1,66 +1,78 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Photography Packages</title>
-
+    <title>Photography Package Management</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>Photography Packages</h1>
+    <h1>Photography Package Management</h1>
 
-        <form id="packageForm">
+    <form id="packageForm">
 
-            <input type="hidden" id="packageId">
+        <input type="hidden" id="package_id">
 
-            <label>Package Name</label>
-            <input type="text" id="packageName"
-                   placeholder="Enter package name" required>
+        <label>Package Name</label>
+        <input type="text" id="package_name" required>
 
-            <label>Price</label>
-            <input type="number" id="price"
-                   placeholder="Enter price" required>
+        <label>Event Type</label>
+        <input type="text" id="event_type" required>
 
-            <label>Description</label>
-            <input type="text" id="description"
-                   placeholder="Enter description" required>
+        <label>Photographer Name</label>
+        <input type="text" id="photographer_name" required>
 
-            <button type="submit" id="submitBtn">
-                Add Package
-            </button>
+        <label>Duration Hours</label>
+        <input type="number" id="duration_hours" required>
 
-            <button type="button" id="clearBtn">
-                Clear
-            </button>
+        <label>Package Price</label>
+        <input type="number" id="package_price" required>
 
-        </form>
+        <label>Edited Photos Count</label>
+        <input type="number" id="edited_photos_count" required>
 
-        <h2>All Packages</h2>
+        <label>Package Description</label>
+        <textarea id="package_description" required></textarea>
 
-        <table>
-            <thead>
-                <tr>
-                    <th>ID</th>
-                    <th>Package Name</th>
-                    <th>Price</th>
-                    <th>Description</th>
-                    <th>Action</th>
-                </tr>
-            </thead>
+        <button type="submit" id="submitBtn">
+            Add Package
+        </button>
 
-            <tbody id="packageTable">
-            </tbody>
-        </table>
+        <button type="button" id="clearBtn">
+            Clear
+        </button>
 
-    </div>
+    </form>
 
-    <script src="script.js"></script>
+    <h2>All Photography Packages</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Package Name</th>
+                <th>Event Type</th>
+                <th>Photographer</th>
+                <th>Hours</th>
+                <th>Price</th>
+                <th>Photos</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody id="tableBody"></tbody>
+
+    </table>
+
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
+   
+

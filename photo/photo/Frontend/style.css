@@ -1,117 +1,120 @@
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background: #f3e8ff;
-    padding: 30px;
+body{
+    font-family:Arial, sans-serif;
+    background:#e8f0fe;
+    padding:30px;
 }
 
-.container {
-    max-width: 1100px;
-    margin: auto;
-    background: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 0 10px #ccc;
+.container{
+    max-width:1200px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px #ccc;
 }
 
-h1 {
-    text-align: center;
-    color: #6a1b9a;
-    margin-bottom: 25px;
+h1{
+    text-align:center;
+    color:#1a237e;
+    margin-bottom:25px;
 }
 
-h2 {
-    color: #6a1b9a;
-    margin-top: 30px;
-    margin-bottom: 15px;
+h2{
+    color:#1a237e;
+    margin-top:30px;
+    margin-bottom:15px;
 }
 
-form {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
+form{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
 }
 
-label {
-    font-weight: bold;
-    color: #333;
+label{
+    font-weight:bold;
 }
 
-input {
-    padding: 12px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    font-size: 15px;
+input,
+textarea{
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:5px;
+    font-size:15px;
 }
 
-button {
-    padding: 10px;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    cursor: pointer;
-    font-size: 14px;
+textarea{
+    min-height:100px;
+    resize:vertical;
 }
 
-#submitBtn {
-    background: #6a1b9a;
+button{
+    padding:10px 15px;
+    border:none;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
 }
 
-#clearBtn {
-    background: #555;
+#submitBtn{
+    background:#1a237e;
 }
 
-.editBtn {
-    background: #2196f3;
-    margin: 3px;
+#clearBtn{
+    background:#555;
 }
 
-.deleteBtn {
-    background: #e53935;
-    margin: 3px;
+.editBtn{
+    background:#2196f3;
 }
 
-button:hover {
-    opacity: 0.8;
+.deleteBtn{
+    background:#e53935;
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
+button:hover{
+    opacity:0.8;
 }
 
-th, td {
-    padding: 12px;
-    border: 1px solid #ddd;
-    text-align: center;
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:15px;
 }
 
-th {
-    background: #6a1b9a;
-    color: white;
+th,
+td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
 }
 
-tr:nth-child(even) {
-    background: #f2f2f2;
+th{
+    background:#1a237e;
+    color:white;
 }
 
-@media (max-width: 700px) {
-    body {
-        padding: 10px;
+tr:nth-child(even){
+    background:#f2f2f2;
+}
+
+@media(max-width:700px){
+
+    body{
+        padding:10px;
     }
 
-    .container {
-        overflow-x: auto;
+    .container{
+        overflow-x:auto;
     }
 
-    table {
-        min-width: 600px;
+    table{
+        min-width:1000px;
     }
 }

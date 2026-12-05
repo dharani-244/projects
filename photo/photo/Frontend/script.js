@@ -1,47 +1,62 @@
-
-const API = "http://localhost:2020/api/photography-packages";
+const API_URL = "http://localhost:8080/api/photographypackages";
 
 const form = document.getElementById("packageForm");
-const table = document.getElementById("packageTable");
+const tableBody = document.getElementById("tableBody");
 
-const packageId = document.getElementById("packageId");
-const packageName = document.getElementById("packageName");
-const price = document.getElementById("price");
-const description = document.getElementById("description");
+const packageId = document.getElementById("package_id");
+const packageName = document.getElementById("package_name");
+const eventType = document.getElementById("event_type");
+const photographerName = document.getElementById("photographer_name");
+const durationHours = document.getElementById("duration_hours");
+const packagePrice = document.getElementById("package_price");
+const editedPhotosCount = document.getElementById("edited_photos_count");
+const packageDescription = document.getElementById("package_description");
 const submitBtn = document.getElementById("submitBtn");
 
-// GET ALL PACKAGES
-async function loadPackages() {
+window.onload = () => {
+    getAllPackages();
+};
+
+async function getAllPackages() {
     try {
-        const response = await fetch(API);
+
+        const response = await fetch(API_URL);
 
         if (!response.ok) {
-            throw new Error("Failed to fetch packages");
+            throw new Error("Failed to fetch data");
         }
 
         const data = await response.json();
 
-        table.innerHTML = "";
+        tableBody.innerHTML = "";
 
-        data.forEach(pkg => {
-            table.innerHTML += `
-                <tr>
-                    <td>${pkg.packageId}</td>
-                    <td>${pkg.packageName}</td>
-                    <td>${pkg.price}</td>
-                    <td>${pkg.description}</td>
-                    <td>
-                        <button class="editBtn"
-                            onclick="editPackage(${pkg.packageId})">
-                            Edit
-                        </button>
+        data.forEach(p => {
 
-                        <button class="deleteBtn"
-                            onclick="deletePackage(${pkg.packageId})">
-                            Delete
-                        </button>
-                    </td>
-                </tr>
+            tableBody.innerHTML += `
+            <tr>
+                <td>${p.package_id}</td>
+                <td>${p.package_name}</td>
+                <td>${p.event_type}</td>
+                <td>${p.photographer_name}</td>
+                <td>${p.duration_hours}</td>
+                <td>${p.package_price}</td>
+                <td>${p.edited_photos_count}</td>
+                <td>${p.package_description}</td>
+
+                <td>
+
+                    <button class="editBtn"
+                    onclick="editPackage(${p.package_id})">
+                    Edit
+                    </button>
+
+                    <button class="deleteBtn"
+                    onclick="deletePackage(${p.package_id})">
+                    Delete
+                    </button>
+
+                </td>
+            </tr>
             `;
         });
 
@@ -51,79 +66,88 @@ async function loadPackages() {
     }
 }
 
-// ADD AND UPDATE PACKAGE
-form.addEventListener("submit", async function(event) {
+form.addEventListener("submit", async function (e) {
 
-    event.preventDefault();
+    e.preventDefault();
 
-    const pkg = {
-        packageName: packageName.value,
-        price: Number(price.value),
-        description: description.value
+    const packageData = {
+
+        package_id: packageId.value
+            ? Number(packageId.value)
+            : null,
+
+        package_name: packageName.value,
+        event_type: eventType.value,
+        photographer_name: photographerName.value,
+        duration_hours: Number(durationHours.value),
+        package_price: Number(packagePrice.value),
+        edited_photos_count: Number(editedPhotosCount.value),
+        package_description: packageDescription.value
     };
 
-    let url = API;
+    let url = API_URL;
     let method = "POST";
 
-    if (packageId.value !== "") {
-        url = API + "/" + packageId.value;
+    if (submitBtn.textContent === "Update Package") {
+        url = API_URL + "/" + packageId.value;
         method = "PUT";
     }
 
     try {
+
         const response = await fetch(url, {
             method: method,
             headers: {
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify(pkg)
+            body: JSON.stringify(packageData)
         });
 
         if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(errorText);
+            throw new Error("Save Failed");
         }
 
-        alert(method === "POST"
-            ? "Package added successfully"
-            : "Package updated successfully");
+        alert(
+            method === "POST"
+                ? "Package Added Successfully"
+                : "Package Updated Successfully"
+        );
 
-        clearForm();
-
-        await loadPackages();
+        clearFields();
+        getAllPackages();
 
     } catch (error) {
         console.error(error);
-        alert("Package not saved. Check backend.");
+        alert("Operation Failed");
     }
 });
 
-// EDIT PACKAGE
 async function editPackage(id) {
 
     try {
-        const response = await fetch(API + "/" + id);
 
-        if (!response.ok) {
-            throw new Error("Package not found");
-        }
+        const response =
+            await fetch(API_URL + "/" + id);
 
-        const pkg = await response.json();
+        const p = await response.json();
 
-        packageId.value = pkg.packageId;
-        packageName.value = pkg.packageName;
-        price.value = pkg.price;
-        description.value = pkg.description;
+        packageId.value = p.package_id;
+        packageName.value = p.package_name;
+        eventType.value = p.event_type;
+        photographerName.value = p.photographer_name;
+        durationHours.value = p.duration_hours;
+        packagePrice.value = p.package_price;
+        editedPhotosCount.value = p.edited_photos_count;
+        packageDescription.value = p.package_description;
 
         submitBtn.textContent = "Update Package";
 
     } catch (error) {
         console.error(error);
-        alert("Failed to edit package");
+        alert("Failed to load package");
     }
 }
 
-// DELETE PACKAGE
 async function deletePackage(id) {
 
     if (!confirm("Do you want to delete this package?")) {
@@ -131,28 +155,29 @@ async function deletePackage(id) {
     }
 
     try {
-        const response = await fetch(API + "/" + id, {
-            method: "DELETE"
-        });
 
-        const result = await response.text();
+        const response = await fetch(
+            API_URL + "/" + id,
+            {
+                method: "DELETE"
+            }
+        );
 
         if (!response.ok) {
-            throw new Error(result);
+            throw new Error("Delete Failed");
         }
 
-        alert(result);
+        alert("Deleted Successfully");
 
-        await loadPackages();
+        getAllPackages();
 
     } catch (error) {
         console.error(error);
-        alert("Delete failed");
+        alert("Delete Failed");
     }
 }
 
-// CLEAR FORM
-function clearForm() {
+function clearFields() {
 
     form.reset();
 
@@ -161,9 +186,6 @@ function clearForm() {
     submitBtn.textContent = "Add Package";
 }
 
-// CLEAR BUTTON
-document.getElementById("clearBtn")
-    .addEventListener("click", clearForm);
-
-// LOAD PACKAGES WHEN PAGE OPENS
-loadPackages();
+document
+    .getElementById("clearBtn")
+    .addEventListener("click", clearFields);

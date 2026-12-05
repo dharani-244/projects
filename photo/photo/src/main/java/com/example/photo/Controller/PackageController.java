@@ -14,38 +14,44 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.photo.Model.Packages;
 import com.example.photo.Service.PackageService;
-@CrossOrigin (origins = "*")
+@CrossOrigin(origins = "*")
 @RestController
 
-@RequestMapping ("/api/photography-packages")
+@RequestMapping("/api/photographypackages")
 public class PackageController {
-    private  final PackageService service;
-   
-    public PackageController(PackageService service){
-        this.service=service;
+
+    private final PackageService service;
+
+    public PackageController(PackageService service) {
+        this.service = service;
     }
-     @PostMapping 
-    public Packages addPackages(@RequestBody Packages packages){
+
+    @PostMapping
+    public Packages addPackages(@RequestBody Packages packages) {
         return service.addPackages(packages);
-    } 
-    @GetMapping 
-    public List<Packages> getAllpackage(){
+    }
+
+    @GetMapping
+    public List<Packages> getAllpackage() {
         return service.getAllpackage();
     }
+
     @GetMapping("/{id}")
-    public Packages getPackById(@PathVariable Long packageId){
+    public Packages getPackById(@PathVariable("id") Long packageId) {
         return service.getPackById(packageId);
     }
-    @PutMapping ("/{id}")
-    public Packages updatePackages(@PathVariable Long packageId,@RequestBody Packages packages){
+
+    @PutMapping("/{id}")
+    public Packages updatePackages(
+            @PathVariable("id") Long packageId,
+            @RequestBody Packages packages) {
+
         return service.updatePackages(packageId, packages);
     }
-    @DeleteMapping ("/{id}")
-    public String deleteId(@PathVariable Long packageId){
+
+    @DeleteMapping("/{id}")
+    public String deleteId(@PathVariable("id") Long packageId) {
         service.deleteId(packageId);
-        return  "delete successfully";
-        
+        return "Deleted Successfully";
     }
-    
-    
 }
